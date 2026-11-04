@@ -1,19 +1,19 @@
 {
-  "total_activities": 1038,
-  "total_distance_km": 2388.46,
-  "total_moving_time_s": 2803378,
-  "total_elevation_gain_m": 13289.2,
+  "total_activities": 1039,
+  "total_distance_km": 2391.5,
+  "total_moving_time_s": 2804659,
+  "total_elevation_gain_m": 13293.2,
   "longest_distance_km": 25.98,
   "longest_moving_time_s": 220921,
   "first_activity_date": "2022-06-04T23:22:19Z",
-  "latest_activity_date": "2026-11-02T14:38:38Z",
+  "latest_activity_date": "2026-11-03T13:00:56Z",
   "by_sport": [
     {
       "sport_type": "Run",
-      "activities": 430,
-      "distance_km": 1998.5,
-      "moving_time_s": 846203,
-      "elevation_gain_m": 8314.3,
+      "activities": 431,
+      "distance_km": 2001.54,
+      "moving_time_s": 847484,
+      "elevation_gain_m": 8318.3,
       "longest_distance_km": 10.07
     },
     {
