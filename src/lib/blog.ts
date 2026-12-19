@@ -12,7 +12,7 @@ export interface PostMetadata {
 
 // One rule: "YYYY-MM-DD-slug.md", starting with a "# Title" line.
 function readPost(file: string) {
-  const [, date, slug] = file.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/) ?? [];
+  const [, date, slug] = path.basename(file).match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/) ?? [];
   const source = fs.readFileSync(path.join(blogDirectory, file), "utf8");
   const [heading, title] = source.match(/^\s*# +(.+)/) ?? [];
 
@@ -31,8 +31,16 @@ function readPost(file: string) {
 }
 
 function readPosts() {
-  if (!fs.existsSync(blogDirectory)) return [];
-  return fs.readdirSync(blogDirectory).filter((file) => /\.mdx?$/.test(file)).map(readPost);
+  // Files in blog/drafts/ show up in `bun run dev` only.
+  const folders = process.env.NODE_ENV === "development" ? ["", "drafts"] : [""];
+
+  return folders
+    .filter((folder) => fs.existsSync(path.join(blogDirectory, folder)))
+    .flatMap((folder) =>
+      fs.readdirSync(path.join(blogDirectory, folder))
+        .filter((file) => /\.mdx?$/.test(file))
+        .map((file) => readPost(path.join(folder, file))),
+    );
 }
 
 // Newest first.

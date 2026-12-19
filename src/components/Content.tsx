@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import Tag from "./Tag";
 import { Button } from "./ui/Button";
 import Link from 'next/link'
+import { careerHighlights, experience, strengths } from "@/content/home";
 
 // --- Utility Functions ---
 
@@ -66,7 +66,7 @@ function HeroIntro() {
             <GradientText>Product Hybrid</GradientText> building at the edge of user experience and technical scale. Obsessed with the craft. Driven to build world-class.
           </p>
            <p className="text-lg lg:text-xl leading-relaxed max-w-3xl text-foreground opacity-90">
-           Open to opportunities. <span className="font-bold">Let's connect.</span>
+           Open to opportunities. <span className="font-bold">Let&apos;s connect.</span>
           </p>
           <div>
           <ContactButton />
@@ -106,26 +106,6 @@ export function BlogBlurp() {
 
 export function Experience() {
 
-  const highlights = [
-  {
-    year: "2022-present",
-    title: "Software Engineer at Meta",
-    body: "IC3 to IC5 in 3.5 years.",
-    last: false,
-  },
-  {
-    year: "2021-2022",
-    title: "Coinhall, Founding Engineer",
-      body: "Had fun, learned a lot, built a lot. Left to join Facebook. Coinhall was eventually acquired",
-    last: false,
-  },
-  {
-    year: "2019-2021",
-    title: "Internships at Shopee, Sprinklr",
-    body: "Training in an pre AI era",
-    last: true,
-  }
-];
 
 
   return <section className="py-4">
@@ -138,7 +118,7 @@ export function Experience() {
 
       {/* Timeline */}
       <div className="flex flex-col">
-        {highlights.map((item) => (
+        {experience.map((item) => (
           <div key={item.title} className="flex gap-0">
             {/* Left — dot + line */}
             <div className="flex flex-col items-center w-11 shrink-0">
@@ -165,24 +145,6 @@ export function Experience() {
     </section>
 }
 
-const strengths = [
-  {
-    title: "Coding machine",
-    body: "AI is my multiplier. I use it to ship more, think deeper, and stay ahead of the curve.",
-  },
-  {
-    title: "Product hybrid",
-    body: "I think in user experiences, not just systems. The best engineers know what they're building and why.",
-  },
-  {
-    title: "Obsessed with what's new",
-    body: "New technologies excite me. I'm always exploring what's next — whether that's a new framework, a new paradigm, or a new way to build.",
-  },
-  {
-    title: "Outside the box",
-    body: 'I see problems others don\'t. I look at "what ifs." and see possibilities, not just roadblocks. I find creative solutions to hard problems.',
-  },
-];
  
 export  function Strengths() {
   return (
@@ -212,29 +174,6 @@ export  function Strengths() {
 
 export function CareerHighlights() {
 
-const highlights = [
-  {
-    year: "2023 — 2024",
-    title: "Brought 3D to Meta.com",
-    body: "Proposed an idea as a new grad, grew it into a 1.5-year team workstream with multiple projects. Owned creative direction and engineering end-to-end. Drove significant uplift in add-to-cart on Meta's commerce website across the flagships products like Quest 3 and Meta Ray-Bans.",
-    badge: "Redefined expectations · IC3 → IC4",
-    last: false,
-  },
-  {
-    year: "Late 2024",
-    title: "New to the team, shipped in 4 weeks",
-    body: "Weeks into joining a new team, took on a high-stakes ads onboarding launch for Facebook. Rebuilt a large % of the codebase, navigated last-minute design and content pivots, and delivered on time.",
-    badge: "Move fast",
-    last: false,
-  },
-    {
-    year: "2025",
-    title: "Took a beta to general availability across Vietnam",
-    body: "Took a beta-validated catalog ads onboarding idea and drove it to GA — working across multiple ads teams to successfully onboard partners across Vietnam. A lightweight solution that meaningfully expanded the addressable market for 3P SaaS platforms.",
-    badge: "Significantly above expectations · IC4 → IC5",
-    last: true,
-  },
-];
 
 
 
@@ -257,7 +196,7 @@ const highlights = [
 
       {/* Timeline */}
       <div className="flex flex-col">
-        {highlights.map((item) => (
+        {careerHighlights.map((item) => (
           <div key={item.title} className="flex gap-0">
             {/* Left — dot + line */}
             <div className="flex flex-col items-center w-11 shrink-0">

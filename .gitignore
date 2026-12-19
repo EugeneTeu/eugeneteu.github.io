@@ -41,3 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 gemini.md
+
+# writing
+src/content/blog/drafts/
+.obsidian/
+
+# screenshots
+/.screenshots/
