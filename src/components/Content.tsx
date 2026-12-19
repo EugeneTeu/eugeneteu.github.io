@@ -232,14 +232,7 @@ const highlights = [
     title: "Took a beta to general availability across Vietnam",
     body: "Took a beta-validated catalog ads onboarding idea and drove it to GA — working across multiple ads teams to successfully onboard partners across Vietnam. A lightweight solution that meaningfully expanded the addressable market for 3P SaaS platforms.",
     badge: "Significantly above expectations · IC4 → IC5",
-    last: false,
-  },
-    {
-    year: "End 2025",
-    title: "Prototyped an AI productivity tool for MSL",
-    body: "End to end productivity tool, working alongside senior level engineers (IC7/IC8) and MSL Researcher.",
     last: true,
-    badge: "AI . Coding machine"
   },
 ];
 
