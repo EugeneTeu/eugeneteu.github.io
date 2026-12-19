@@ -1,9 +1,15 @@
+"use client";
+
 import { Github, Linkedin } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { shellWidth } from "@/lib/width";
 
 const Footer = () => {
+  const pathname = usePathname();
+
   return (
-    <footer className="w-full border-t border-zinc-200 dark:border-zinc-800 py-8 px-8 mt-12">
-      <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+    <footer className="w-full border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12">
+      <div className={`${shellWidth(pathname)} mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-zinc-500 dark:text-zinc-400`}>
         <div className="flex flex-col items-center md:items-start gap-1">
           <p>© {new Date().getFullYear()} Eugene Teu. All rights reserved.</p>
           <p className="text-[10px] opacity-70">Built with Gemini CLI and Claude.</p>

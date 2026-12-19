@@ -32,7 +32,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <PerformanceProfiler />
+          {process.env.NODE_ENV === "development" && <PerformanceProfiler />}
         </ThemeProvider>
       </body>
     </html>

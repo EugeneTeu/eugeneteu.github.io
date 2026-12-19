@@ -24,6 +24,7 @@ export default function DarkModeToggleButton() {
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="flex items-center justify-center w-10 h-10 border-2 border-zinc-900 dark:border-zinc-500 rounded-xl transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800"
       aria-label="Toggle dark mode"
+      title="Toggle dark mode"
     >
       {theme === "dark" ? (
         <Sun className="w-5 h-5 text-zinc-100" />

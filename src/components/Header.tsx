@@ -1,27 +1,45 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { shellWidth } from "@/lib/width";
 import { Dumbbell, BookOpen } from "lucide-react";
 import DarkModeToggleButton from "./DarkModeToggleButton";
 
+const NAV = [
+  { href: "/fitness", label: "Fitness", Icon: Dumbbell },
+  { href: "/writings", label: "Writings", Icon: BookOpen },
+];
+
 const Header = () => {
+  const pathname = usePathname();
+
   return (
-    <header className="w-full border-b border-zinc-200 dark:border-zinc-800 bg-yellow-200/80 dark:bg-black/80 backdrop-blur-md sticky top-0 z-50">
-      <div className="max-w-screen-xl mx-auto px-8 h-16 flex items-center justify-between">
+    <header className="w-full border-b border-zinc-200 dark:border-zinc-800 bg-background/80 backdrop-blur-md sticky top-0 z-50">
+      <div className={`${shellWidth(pathname)} mx-auto px-8 h-16 flex items-center justify-between`}>
         <Link href="/" className="font-bold text-xl tracking-tight">
           Eugene Teu
         </Link>
         <div className="flex items-center gap-2">
-          <Link
-            href="/fitness"
-            className="p-2 rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors"
-          >
-            <Dumbbell size={16} />
-          </Link>
-          <Link
-            href="/writings"
-            className="p-2 rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors"
-          >
-            <BookOpen size={16} />
-          </Link>
+          {NAV.map(({ href, label, Icon }) => {
+            const active = pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
+                title={label}
+                className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-colors ${
+                  active
+                    ? "border-foreground bg-zinc-100 dark:bg-zinc-800 text-foreground"
+                    : "border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:text-foreground hover:border-neutral-500"
+                }`}
+              >
+                <Icon size={16} />
+              </Link>
+            );
+          })}
           <DarkModeToggleButton />
         </div>
       </div>
