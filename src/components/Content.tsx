@@ -97,9 +97,6 @@ export function BlogBlurp() {
         <p className="text-sm font-medium tracking-widest  text-neutral-400 mb-5">
         I write sometimes
         </p>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed mb-5">
-        The writing on this site reflects my own personal opinions. It does not represent the views of my employer or anyone else.
-        </p>
         <div className="ml-auto text-sm ">
           <Link href="writings"><Button variant="outline">Read</Button></Link>
         </div>
