@@ -1,15 +1,6 @@
----
-slug: "growing-up"
-title: "Growing up"
-date: "2025-02-18"
-description: "The bittersweet farewell to a childhood"
-author: "Eugene Teu"
-tags: ["year in review"]
-vanity: "On Growing up"
----
-
 # Growing up
-By Eugene Teu
+
+> The bittersweet farewell to a childhood
 
 I have lived in the same house since I was a boy. My sister moved out today. Soon I will too.
 

@@ -1,14 +1,6 @@
----
-slug: "you-have-to-learn-to-relax"
-title: "You have to learn to relax"
-date: "2025-04-01"
-description: "Learning to Relax"
-author: "Eugene Teu"
-tags: ["relax"]
----
+# You have to learn to relax
 
-# You have to learn to Relax
-By Eugene Teu
+> Learning to Relax
 
 ## You Need to Learn to Relax or the Stress Will Fucking Kill You Before the Thing That is Supposed to Kill You Gets the Chance
 

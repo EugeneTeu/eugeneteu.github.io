@@ -1,14 +1,6 @@
----
-slug: "the-path-to-greatness"
-title: "The path to greatness"
-date: "2025-08-03"
-description: "Reflecting on the path"
-author: "Eugene Teu"
-tags: ["reflections"]
----
 # The path to greatness
 
-By Eugene Teu
+> Reflecting on the path
 
 Just reflecting on the past 24 months and journey navigating my career. We made it fam.
 

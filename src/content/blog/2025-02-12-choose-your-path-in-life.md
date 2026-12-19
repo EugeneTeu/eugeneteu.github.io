@@ -1,13 +1,6 @@
----
-slug: "choose-your-path-in-life"
-title: "Choose your path in life"
-date: "2025-02-12"
-description: "Choosing your path in life"
-author: "Eugene Teu"
-tags: ["reflections"]
----
 # Choose your path in life
-By Eugene Teu
+
+> Choosing your path in life
 
 Our future is like a thundering cloud and we can barely see 5 foot into it.
 

@@ -17,9 +17,11 @@ export default async function WritingsPage() {
                 <h2 className="text-2xl font-bold group-hover:text-blue-500 transition-colors">
                   {post.title}
                 </h2>
-                <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-                  {post.description}
-                </p>
+                {post.description && (
+                  <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                    {post.description}
+                  </p>
+                )}
               </div>
             </Link>
           </div>

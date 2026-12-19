@@ -1,56 +1,47 @@
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
 
 const blogDirectory = path.join(process.cwd(), "src/content/blog");
 
 export interface PostMetadata {
   title: string;
-  date: string;
-  description: string;
+  date: string; // YYYY-MM-DD
   slug: string;
-  author?: string;
-  tags?: string[];
+  description?: string; // optional "> ..." line right under the title
 }
 
-export async function getBlogPosts(): Promise<PostMetadata[]> {
-  if (!fs.existsSync(blogDirectory)) {
-    return [];
+// One rule: "YYYY-MM-DD-slug.md", starting with a "# Title" line.
+function readPost(file: string) {
+  const [, date, slug] = file.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/) ?? [];
+  const source = fs.readFileSync(path.join(blogDirectory, file), "utf8");
+  const [heading, title] = source.match(/^\s*# +(.+)/) ?? [];
+
+  if (!date || !heading) {
+    throw new Error(`Blog post "${file}" must be named YYYY-MM-DD-slug.md and start with "# Title"`);
   }
 
-  const files = fs.readdirSync(blogDirectory);
+  // The page renders the title itself, and the description only shows in the list.
+  const body = source.slice(heading.length);
+  const [quote = "", description] = body.match(/^\s*> +(.+)/) ?? [];
 
-  const posts = files
-    .filter((file) => file.endsWith(".mdx"))
-    .map((file) => {
-      const filePath = path.join(blogDirectory, file);
-      const fileContent = fs.readFileSync(filePath, "utf8");
-      const { data } = matter(fileContent);
+  return {
+    metadata: { title: title!.trim(), date, slug, description: description?.trim() },
+    content: body.slice(quote.length),
+  };
+}
 
-      return {
-        ...data,
-        slug: file.replace(".mdx", ""),
-      } as PostMetadata;
-    })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+function readPosts() {
+  if (!fs.existsSync(blogDirectory)) return [];
+  return fs.readdirSync(blogDirectory).filter((file) => /\.mdx?$/.test(file)).map(readPost);
+}
 
-  return posts;
+// Newest first.
+export async function getBlogPosts(): Promise<PostMetadata[]> {
+  return readPosts()
+    .map((post) => post.metadata)
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getBlogPost(slug: string) {
-  const filePath = path.join(blogDirectory, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-  
-  const fileContent = fs.readFileSync(filePath, "utf8");
-  const { data, content } = matter(fileContent);
-
-  return {
-    metadata: {
-      ...data,
-      slug,
-    } as PostMetadata,
-    content,
-  };
+  return readPosts().find((post) => post.metadata.slug === slug) ?? null;
 }

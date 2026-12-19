@@ -25,7 +25,9 @@ export default async function BlogPostPage({
   return (
     <article className="max-w-screen-xl mx-auto px-8 py-8">
       <div className="prose prose-zinc dark:prose-invert max-w-none">
-        <MDXRemote source={post.content} />
+        <h1>{post.metadata.title}</h1>
+        <time dateTime={post.metadata.date}>{post.metadata.date}</time>
+        <MDXRemote source={post.content} options={{ mdxOptions: { format: "md" } }} />
       </div>
     </article>
   );
