@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { shellWidth } from "@/lib/width";
-import { Dumbbell, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import DarkModeToggleButton from "./DarkModeToggleButton";
 
 const NAV = [
-  { href: "/fitness", label: "Fitness", Icon: Dumbbell },
   { href: "/writings", label: "Writings", Icon: BookOpen },
 ];
 

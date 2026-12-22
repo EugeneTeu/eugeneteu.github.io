@@ -21,7 +21,7 @@ try {
   const browser = await chromium.launch({ channel: "chrome" });
   for (const [size, viewport] of Object.entries(sizes)) {
     const page = await browser.newPage({ viewport, colorScheme: "dark" });
-    for (const route of ["/", "/writings", "/fitness", ...posts]) {
+    for (const route of ["/", "/writings", ...posts]) {
       await page.goto(base + route, { waitUntil: "networkidle" });
       await page.waitForTimeout(2500); // let the day counter finish
       const name = route.slice(1).replaceAll("/", "-") || "home";

@@ -19,12 +19,10 @@ src/
 ├── app/
 │   ├── layout.tsx       # Root layout
 │   ├── page.tsx         # Home page
-│   ├── writings/        # Blog listing + [slug] dynamic route
-│   └── fitness/         # Strava/fitness page
+│   └── writings/        # Blog listing + [slug] dynamic route
 ├── components/          # Shared UI components
 ├── content/
-│   ├── blog/            # Markdown blog posts
-│   └── strava/          # Strava-related content
+│   └── blog/            # Markdown blog posts
 └── lib/                 # Utilities (MDX parsing, etc.)
 ```
 
